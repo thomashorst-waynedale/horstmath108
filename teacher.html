@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Math 108 · Site Settings</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b2230'/%3E%3Cpath d='M7 24h4v-6H7zm7 0h4V10h-4zm7 0h4v-9h-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.panel h2{font-size:20px;margin-bottom:2px}
+.panel .sub{margin-bottom:12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+label{display:inline-flex;gap:8px;align-items:center;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--acc)}
+input[type=text],input[type=email],input[type=date],input[type=number],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input[type=number]{width:80px}
+textarea{width:100%;min-height:84px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.full{width:100%}
+.opt{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.opt small{display:block;color:var(--soft);margin-left:26px}
+details.u{border-top:1px solid var(--line);padding:8px 0}
+details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 16px;margin:8px 0 6px}
+.files label{font-size:14px}
+.files .d{color:var(--soft);font-variant-numeric:tabular-nums;min-width:52px}
+.mini{font-size:13px;margin-left:10px}
+.mini button{font:inherit;color:var(--acc);background:none;border:0;cursor:pointer;padding:0 4px;text-decoration:underline}
+.bar2{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 0;margin-top:8px}
+.btn{font:inherit;font-weight:600;padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.status{color:var(--soft);font-size:14px}
+.warn{color:var(--red);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="eyebrow">Teacher page · not linked from the student site</p>
+  <h1>Math 108 <span>Site settings</span></h1>
+  <p class="who">Make your choices, preview, then download <b>settings.js</b> and replace that file on your site. Nothing changes for students until you upload it.</p>
+</div></header>
+<main class="wrap" id="form">
+
+<section class="panel"><h2>What students see</h2><p class="sub">Turn a whole kind of file on or off.</p>
+  <div class="row" id="cats"></div></section>
+
+<section class="panel"><h2>When files open</h2><p class="sub">Days that aren't open yet show their files as "Coming soon" or "Opens Mar 3".</p>
+  <label class="opt"><input type="radio" name="release" value="all"> Everything is open now</label>
+  <label class="opt"><input type="radio" name="release" value="throughDay"> Open through Day <input type="number" id="openThroughDay" min="0" max="75"><small>Change this number as you go. Later days say "Coming soon".</small></label>
+  <label class="opt"><input type="radio" name="release" value="byDate"> Open each day on its class date<small>Needs the class dates below. The site updates itself every day.</small></label>
+  <div class="row" style="margin-top:8px"><label>Keys open <select id="keyLag"><option value="0">the same day</option><option value="1">1 class day later</option><option value="2">2 class days later</option><option value="3">3 class days later</option></select></label></div>
+  <p class="warn" id="relwarn"></p>
+</section>
+
+<section class="panel"><h2>Class dates</h2><p class="sub">Used for the calendar, the "Today" box, and opening by date.</p>
+  <div class="row"><label>Day 1 is <input type="date" id="firstDay"></label></div>
+  <div class="row" style="margin-top:10px" id="meets"><span>Class meets:</span></div>
+  <p style="margin:12px 0 4px">No-school days, one per line. Use <code>..</code> for a range, like <code>2027-03-22..2027-03-26</code>.</p>
+  <textarea id="noSchool" placeholder="2027-01-18&#10;2027-02-15&#10;2027-03-22..2027-03-26"></textarea>
+  <p class="status" id="datecheck"></p>
+</section>
+
+<section class="panel"><h2>Announcement</h2><p class="sub">Shows across the top of every page. Leave blank for none.</p>
+  <input type="text" id="announcement" class="full" placeholder="Test 2 is Friday. Bring your calculator.">
+  <div class="row" style="margin-top:12px"><label>Teacher <input type="text" id="teacher"></label><label>Email <input type="email" id="email"></label></div>
+</section>
+
+<section class="panel"><h2>Individual files</h2><p class="sub">Uncheck any single file to hide it. A hidden file is still on your server; it just isn't linked. To keep something truly private, don't upload it.</p>
+  <div id="files"></div></section>
+
+<div class="bar2"><div class="row">
+  <button class="btn" id="preview">Preview student site</button>
+  <button class="btn primary" id="download">Download settings.js</button>
+  <button class="btn" id="copy">Copy text</button>
+  <span class="status" id="summary"></span>
+</div></div>
+</main>
+<script src="settings.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/flashcards.js"></script>
+<script>
+(function () {
+  var C = window.COURSE, M = window.M108, S = JSON.parse(JSON.stringify(window.SITE_SETTINGS || {}));
+  S.show = S.show || {}; S.hidden = S.hidden || [];
+  var CATS = [['slides', 'Slides'], ['notes', 'Notes'], ['practice', 'Practice sheets'], ['keys', 'Keys'], ['review', 'Review sheets, labs & practice final'], ['flashcards', 'Flashcards']];
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  $('cats').innerHTML = CATS.map(function (c) { return '<label><input type="checkbox" data-cat="' + c[0] + '"' + (S.show[c[0]] !== false ? ' checked' : '') + '> ' + c[1] + '</label>'; }).join('');
+  document.querySelectorAll('input[name=release]').forEach(function (r) { r.checked = r.value === (S.release || 'all'); });
+  $('openThroughDay').value = S.openThroughDay != null ? S.openThroughDay : 75;
+  $('keyLag').value = String(S.keyLag || 0);
+  $('firstDay').value = S.firstDay || '';
+  var meets = S.meets || [1, 2, 3, 4, 5];
+  $('meets').innerHTML += [1, 2, 3, 4, 5].map(function (k) { return '<label><input type="checkbox" data-wd="' + k + '"' + (meets.indexOf(k) > -1 ? ' checked' : '') + '> ' + M.WD[k] + '</label>'; }).join('');
+  $('noSchool').value = (S.noSchool || []).join('\n');
+  $('announcement').value = S.announcement || '';
+  $('teacher').value = S.teacher || ''; $('email').value = S.email || '';
+
+  var all = [];
+  var html = C.units.map(function (u) {
+    var rows = '';
+    u.days.forEach(function (d) { d.items.forEach(function (it) { all.push(it); rows += '<label><input type="checkbox" data-id="' + it.id + '"' + (S.hidden.indexOf(it.id) > -1 ? '' : ' checked') + '><span class="d">Day ' + d.day + '</span>' + esc(it.label) + '</label>'; }); });
+    if (u.n === 10) C.resources.forEach(function (it) { all.push(it); rows += '<label><input type="checkbox" data-id="' + it.id + '"' + (S.hidden.indexOf(it.id) > -1 ? '' : ' checked') + '><span class="d">All year</span>' + esc(it.label) + '</label>'; });
+    return '<details class="u"><summary>Unit ' + u.n + ': ' + esc(u.title) + ' <span class="mini"><button data-all="1">show all</button><button data-all="0">hide all</button></span></summary><div class="files">' + rows + '</div></details>';
+  }).join('');
+  var fsets = (window.FLASH || []).map(function (f) { return { id: 'fc-' + f.id, label: f.title + ' · ' + f.cards.length + ' cards' }; }).concat([{ id: 'fc-final', label: 'Final Exam · every card' }]);
+  html += '<details class="u"><summary>Flashcards <span class="mini"><button data-all="1">show all</button><button data-all="0">hide all</button></span></summary><div class="files">' +
+    fsets.map(function (f) { return '<label><input type="checkbox" data-id="' + f.id + '"' + (S.hidden.indexOf(f.id) > -1 ? '' : ' checked') + '><span class="d">Set</span>' + esc(f.label) + '</label>'; }).join('') + '</div></details>';
+  $('files').innerHTML = html;
+  $('files').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-all]'); if (!b) return;
+    e.preventDefault();
+    b.closest('details').querySelectorAll('input[data-id]').forEach(function (c) { c.checked = b.dataset.all === '1'; });
+    update();
+  });
+
+  function read() {
+    var o = {};
+    o.show = {}; document.querySelectorAll('[data-cat]').forEach(function (c) { o.show[c.dataset.cat] = c.checked; });
+    o.release = (document.querySelector('input[name=release]:checked') || {}).value || 'all';
+    o.openThroughDay = Math.max(0, Math.min(75, parseInt($('openThroughDay').value, 10) || 0));
+    o.keyLag = parseInt($('keyLag').value, 10) || 0;
+    o.firstDay = $('firstDay').value || null;
+    o.meets = []; document.querySelectorAll('[data-wd]').forEach(function (c) { if (c.checked) o.meets.push(+c.dataset.wd); });
+    o.noSchool = $('noSchool').value.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    o.hidden = []; document.querySelectorAll('[data-id]').forEach(function (c) { if (!c.checked) o.hidden.push(c.dataset.id); });
+    o.announcement = $('announcement').value.trim();
+    o.teacher = $('teacher').value.trim(); o.email = $('email').value.trim();
+    return o;
+  }
+
+  function file(o) {
+    var J = function (v) { return JSON.stringify(v); };
+    return '/* Math 108 site settings. Made with teacher.html on ' + new Date().toLocaleDateString() + '.\n   Replace settings.js on your site with this file. */\n' +
+      'window.SITE_SETTINGS = {\n' +
+      '  show: ' + J(o.show) + ',\n' +
+      '  release: ' + J(o.release) + ',  // "all", "throughDay" or "byDate"\n' +
+      '  openThroughDay: ' + o.openThroughDay + ',\n' +
+      '  keyLag: ' + o.keyLag + ',\n' +
+      '  firstDay: ' + J(o.firstDay) + ',\n' +
+      '  meets: ' + J(o.meets) + ',\n' +
+      '  noSchool: ' + J(o.noSchool, null, 0) + ',\n' +
+      '  hidden: ' + J(o.hidden) + ',\n' +
+      '  announcement: ' + J(o.announcement) + ',\n' +
+      '  teacher: ' + J(o.teacher) + ',\n' +
+      '  email: ' + J(o.email) + '\n};\n';
+  }
+
+  function update() {
+    var o = read(), X = M.context(o, C), open = 0, soon = 0;
+    C.units.forEach(function (u) { u.days.forEach(function (d) { d.items.forEach(function (it) { var s = M.state(it, d.day, X); if (s) s.open ? open++ : soon++; }); }); });
+    C.resources.forEach(function (it) { var s = M.state(it, it.day, X); if (s) s.open ? open++ : soon++; });
+    $('summary').textContent = 'Students see ' + open + ' of ' + all.length + ' files now' + (soon ? ', ' + soon + ' marked "coming soon"' : '') + '.';
+    var dc = '';
+    if (X.dates) {
+      dc = 'Day 1 is ' + M.nice(X.dates[1], true) + '. Day 74 (final, part 1) is ' + (X.dates[74] ? M.nice(X.dates[74], true) : '?') + ' and Day 75 is ' + (X.dates[75] ? M.nice(X.dates[75], true) : '?') + '.';
+      if (X.todayNum) dc += ' Today is Day ' + X.todayNum + '.';
+    } else if (o.firstDay === null) dc = 'No dates set. The calendar will list days without dates.';
+    $('datecheck').textContent = dc;
+    $('relwarn').textContent = o.release === 'byDate' && !X.dates ? 'Set the Day 1 date below, or every file will stay open.' : '';
+    return o;
+  }
+  $('form').addEventListener('input', update); $('form').addEventListener('change', update);
+  update();
+
+  $('download').onclick = function () {
+    var blob = new Blob([file(update())], { type: 'text/javascript' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'settings.js';
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  };
+  $('copy').onclick = function () {
+    var t = file(update());
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('copy').textContent = 'Copied'; setTimeout(function () { $('copy').textContent = 'Copy text'; }, 1500); },
+      function () { prompt('Copy this text into settings.js:', t); });
+  };
+  $('preview').onclick = function () {
+    try { localStorage.setItem('m108-preview', JSON.stringify(update())); window.open('index.html?preview', '_blank'); }
+    catch (e) { alert('Preview needs the site to be opened from a web address. Download settings.js and open index.html instead.'); }
+  };
+})();
+</script>
+</body>
+</html>
