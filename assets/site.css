@@ -111,9 +111,6 @@ a.cell:hover,a.cell:focus-visible{border-color:var(--acc)}
 .ritem .chips{justify-content:flex-start;margin-top:auto}
 footer{color:var(--soft);font-size:13px;border-top:1px solid var(--line);padding:18px 0 30px}
 
-.cell.snow{color:var(--acc);border-color:var(--acc-soft);background:var(--acc-soft);font-weight:600}
-.snowbar{background:var(--acc-soft);color:var(--acc)}
-
 /* Guides */
 .chip.guides{--c:var(--green)}
 .uguides{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px 0 16px}
