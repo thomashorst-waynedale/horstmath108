@@ -35,3 +35,13 @@ CLASS DATES
   Set the date of Day 1 and your no-school days on the teacher page. The site
   counts class days from there, shows a calendar and a "Today" box, and can
   open each day's files on its date. Check that Day 74 lands on May 5.
+
+SNOW DAYS
+  On teacher.html, use the Snow day box: pick the date and click Add snow day.
+  "Use up the next flex day" keeps the final on its date; "Push everything
+  back" moves every later day. Then download settings.js and upload it.
+
+  From your phone, you can do it on GitHub instead: open settings.js, tap the
+  pencil, and change the snowDays line to, for example:
+      snowDays: [{"date": "2027-01-12", "flexDay": 39}],
+  (use "flexDay": null to push everything back), then commit.

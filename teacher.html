@@ -34,6 +34,11 @@ details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
 .btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .status{color:var(--soft);font-size:14px}
 .warn{color:var(--red);font-size:14px}
+.snowlist{list-style:none;padding:0;margin:12px 0 0}
+.snowlist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.snowlist button{font:inherit;font-size:13px;color:var(--red);background:none;border:0;cursor:pointer;text-decoration:underline}
+.pulse{animation:pulse 1.2s ease-out 2}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--acc-soft)}}
 </style>
 </head>
 <body>
@@ -61,6 +66,15 @@ details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
   <p style="margin:12px 0 4px">No-school days, one per line. Use <code>..</code> for a range, like <code>2027-03-22..2027-03-26</code>.</p>
   <textarea id="noSchool" placeholder="2027-01-18&#10;2027-02-15&#10;2027-03-22..2027-03-26"></textarea>
   <p class="status" id="datecheck"></p>
+</section>
+
+<section class="panel" id="snowpanel"><h2>❄ Snow day</h2><p class="sub">Cancel a class day. Days after it move to the next class day, and the calendar marks it as a snow day.</p>
+  <div class="row"><label>Date <input type="date" id="snowDate"></label></div>
+  <label class="opt" style="margin-top:10px"><input type="radio" name="snowMode" value="flex" checked> Use up the next flex day <small id="snowFlexNote">Later lessons slide back only until that flex day, so the final stays where it is.</small></label>
+  <label class="opt"><input type="radio" name="snowMode" value="push"> Push everything back one class day <small>Every later day, including the final, moves one class day later.</small></label>
+  <label style="margin:4px 0 12px"><input type="checkbox" id="snowAnnounce" checked> Also post an announcement about it</label>
+  <div class="row"><button class="btn primary" id="addSnow" type="button">Add snow day</button><span class="status" id="snowMsg"></span></div>
+  <ul id="snowList" class="snowlist"></ul>
 </section>
 
 <section class="panel"><h2>Announcement</h2><p class="sub">Shows across the top of every page. Leave blank for none.</p>
@@ -121,6 +135,52 @@ details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
     update();
   });
 
+  var snowDays = M.snowList(S);
+  var FLEX = []; C.units.forEach(function (u) { u.days.forEach(function (d) { if (d.kind === 'flex') FLEX.push(d.day); }); }); FLEX.sort(function (a, b) { return a - b; });
+  $('snowDate').value = M.iso(new Date());
+  function renderSnow() {
+    $('snowList').innerHTML = snowDays.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }).map(function (x) {
+      return '<li><span>❄ <b>' + M.nice(x.date, true) + '</b> · ' + (x.flexDay ? 'used flex Day ' + x.flexDay : 'pushed everything back') + '</span><button type="button" data-unsnow="' + x.date + '">Remove</button></li>';
+    }).join('');
+  }
+  function nextFlex(o, date) {
+    var X0 = M.context(o, C), n = 0;
+    for (var k in X0.dates) if (X0.dates[k] >= date && (!n || +k < n)) n = +k;   // the class day that falls on/after the snow date
+    if (!n) return null;
+    var used = {}; snowDays.forEach(function (x) { if (x.flexDay) used[x.flexDay] = 1; });
+    var f = FLEX.filter(function (d) { return d >= n && !used[d]; })[0];
+    return f ? { day: n, flex: f } : { day: n, flex: null };
+  }
+  function snowNote() {
+    var o = read(), d = $('snowDate').value;
+    if (!o.firstDay) { $('snowFlexNote').textContent = 'Set the Day 1 date above first.'; return; }
+    var r = d && nextFlex(o, d);
+    $('snowFlexNote').textContent = r ? (r.flex ? 'Day ' + r.day + ' and the days after it slide back to flex Day ' + r.flex + ', so the final stays where it is.' : 'No flex days are left after Day ' + r.day + ', so this works like pushing everything back.') : 'That date is after the last class day.';
+  }
+  $('snowDate').addEventListener('change', snowNote);
+  $('addSnow').onclick = function () {
+    var o = read(), d = $('snowDate').value;
+    if (!o.firstDay) { $('snowMsg').textContent = 'Set the Day 1 date first.'; return; }
+    if (!M.valid(d)) { $('snowMsg').textContent = 'Pick a date.'; return; }
+    if (snowDays.some(function (x) { return x.date === d; })) { $('snowMsg').textContent = 'That date is already a snow day.'; return; }
+    var X0 = M.context(o, C), isClass = false; for (var k in X0.dates) if (X0.dates[k] === d) isClass = true;
+    if (!isClass) { $('snowMsg').textContent = 'There is no class on that date.'; return; }
+    var r = nextFlex(o, d), mode = (document.querySelector('input[name=snowMode]:checked') || {}).value;
+    snowDays.push({ date: d, flexDay: mode === 'flex' && r && r.flex ? r.flex : null });
+    if ($('snowAnnounce').checked) {
+      var X1 = M.context(read(), C);
+      $('announcement').value = 'Snow day on ' + M.nice(d, true) + ': no class. Day ' + r.day + ' is now ' + (X1.dates[r.day] ? M.nice(X1.dates[r.day], true) : 'later') + '.';
+    }
+    renderSnow(); update(); snowNote();
+    $('snowMsg').textContent = 'Added. Now download settings.js and upload it to your site.';
+    $('download').classList.add('pulse'); setTimeout(function () { $('download').classList.remove('pulse'); }, 2600);
+  };
+  $('snowList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-unsnow]'); if (!b) return;
+    snowDays = snowDays.filter(function (x) { return x.date !== b.dataset.unsnow; });
+    renderSnow(); update(); snowNote(); $('snowMsg').textContent = 'Removed. Download settings.js to save it.';
+  });
+
   function read() {
     var o = {};
     o.show = {}; document.querySelectorAll('[data-cat]').forEach(function (c) { o.show[c.dataset.cat] = c.checked; });
@@ -129,6 +189,7 @@ details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
     o.keyLag = parseInt($('keyLag').value, 10) || 0;
     o.firstDay = $('firstDay').value || null;
     o.meets = []; document.querySelectorAll('[data-wd]').forEach(function (c) { if (c.checked) o.meets.push(+c.dataset.wd); });
+    o.snowDays = snowDays.slice();
     o.noSchool = $('noSchool').value.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
     o.hidden = []; document.querySelectorAll('[data-id]').forEach(function (c) { if (!c.checked) o.hidden.push(c.dataset.id); });
     o.announcement = $('announcement').value.trim();
@@ -147,6 +208,7 @@ details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
       '  firstDay: ' + J(o.firstDay) + ',\n' +
       '  meets: ' + J(o.meets) + ',\n' +
       '  noSchool: ' + J(o.noSchool, null, 0) + ',\n' +
+      '  snowDays: ' + J(o.snowDays) + ',\n' +
       '  hidden: ' + J(o.hidden) + ',\n' +
       '  announcement: ' + J(o.announcement) + ',\n' +
       '  teacher: ' + J(o.teacher) + ',\n' +
@@ -168,7 +230,7 @@ details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
     return o;
   }
   $('form').addEventListener('input', update); $('form').addEventListener('change', update);
-  update();
+  renderSnow(); update(); snowNote();
 
   $('download').onclick = function () {
     var blob = new Blob([file(update())], { type: 'text/javascript' });
