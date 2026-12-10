@@ -8,6 +8,7 @@ window.SITE_SETTINGS = {
   firstDay: "2027-01-11",
   meets: [1,2,3,4,5],
   noSchool: ["2027-01-18","2027-02-12","2027-02-15","2027-03-26","2027-03-29","2027-03-30","2027-03-31","2027-04-01","2027-04-02"],
+  snowDays: [],
   hidden: [],
   announcement: "",
   teacher: "Mr. Horst",
