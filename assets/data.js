@@ -2458,7 +2458,7 @@ window.COURSE = {
    "note": "Pick the right test or interval, and the 4-step write-up used for all of them.",
    "file": "files/guide-0-start-here-which-procedure.pdf",
    "kb": 127,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-10",
@@ -2481,7 +2481,7 @@ window.COURSE = {
    "note": "Lists, 1-Var Stats, and where every calculator command lives.",
    "file": "files/guide-10-ti-84-basics.pdf",
    "kb": 129,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-a",
@@ -2495,7 +2495,7 @@ window.COURSE = {
    "note": "Sampling methods, bias, and experiments vs. observational studies.",
    "file": "files/guide-a-study-design.pdf",
    "kb": 117,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-b",
@@ -2509,7 +2509,7 @@ window.COURSE = {
    "note": "SOCS: shape, outliers, center, and spread, in context.",
    "file": "files/guide-b-describing-a-distribution.pdf",
    "kb": 139,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-c",
@@ -2523,7 +2523,7 @@ window.COURSE = {
    "note": "Five-number summary, the 1.5 × IQR rule, and comparing boxplots.",
    "file": "files/guide-c-boxplots-and-outliers.pdf",
    "kb": 143,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-d",
@@ -2537,7 +2537,7 @@ window.COURSE = {
    "note": "Standardizing, normalcdf, and invNorm with the 4 steps.",
    "file": "files/guide-d-z-scores-and-normal-calculations.pdf",
    "kb": 148,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-e",
@@ -2551,7 +2551,7 @@ window.COURSE = {
    "note": "Describing scatterplots, r, the regression line, residuals, and r².",
    "file": "files/guide-e-scatterplots-and-regression.pdf",
    "kb": 152,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-f",
@@ -2565,7 +2565,7 @@ window.COURSE = {
    "note": "Addition, multiplication, and conditional probability.",
    "file": "files/guide-f-probability-rules-and-two-way-tables.pdf",
    "kb": 154,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-g",
@@ -2579,7 +2579,7 @@ window.COURSE = {
    "note": "Building trees and finding E(X).",
    "file": "files/guide-g-tree-diagrams-and-expected-value.pdf",
    "kb": 179,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-h",
@@ -2593,7 +2593,7 @@ window.COURSE = {
    "note": "Mean and SD of x̄, and when the CLT applies.",
    "file": "files/guide-h-sampling-distributions-and-the-clt.pdf",
    "kb": 176,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-1",
@@ -2607,7 +2607,7 @@ window.COURSE = {
    "note": "Test a claim about one mean with T-Test.",
    "file": "files/guide-1-one-sample-t-test.pdf",
    "kb": 167,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-2",
@@ -2621,7 +2621,7 @@ window.COURSE = {
    "note": "Estimate one mean with TInterval.",
    "file": "files/guide-2-confidence-interval-for-a-mean.pdf",
    "kb": 166,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-3",
@@ -2635,7 +2635,7 @@ window.COURSE = {
    "note": "Test a claim about one proportion with 1-PropZTest.",
    "file": "files/guide-3-one-proportion-z-test.pdf",
    "kb": 168,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-4",
@@ -2649,7 +2649,7 @@ window.COURSE = {
    "note": "Estimate one proportion with 1-PropZInt.",
    "file": "files/guide-4-confidence-interval-for-a-proportion.pdf",
    "kb": 158,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-5",
@@ -2663,7 +2663,7 @@ window.COURSE = {
    "note": "Compare two means from independent groups.",
    "file": "files/guide-5-two-sample-t.pdf",
    "kb": 171,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-6",
@@ -2677,7 +2677,7 @@ window.COURSE = {
    "note": "Before/after or matched data: analyze the differences.",
    "file": "files/guide-6-paired-t.pdf",
    "kb": 171,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-7",
@@ -2691,7 +2691,7 @@ window.COURSE = {
    "note": "Compare two proportions.",
    "file": "files/guide-7-two-proportion-z.pdf",
    "kb": 174,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-8",
@@ -2705,7 +2705,7 @@ window.COURSE = {
    "note": "Does one categorical variable match a claimed distribution?",
    "file": "files/guide-8-chi-square-goodness-of-fit.pdf",
    "kb": 168,
-   "day": 1
+   "day": 0
   },
   {
    "id": "g-9",
@@ -2719,7 +2719,7 @@ window.COURSE = {
    "note": "Independence and homogeneity tests with a matrix.",
    "file": "files/guide-9-chi-square-two-way-tables.pdf",
    "kb": 176,
-   "day": 1
+   "day": 0
   }
  ]
 };

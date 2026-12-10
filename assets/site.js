@@ -32,13 +32,14 @@
   }
 
   function dayRow(d) {
+    if (d.kind === 'flex' && X.usedFlex && X.usedFlex[d.day]) d = Object.assign({}, d, { title: 'Flex day: used up by the snow day on ' + M.nice(X.usedFlex[d.day]), snowUsed: true });
     var date = X.dates && X.dates[d.day] ? '<span class="dd">' + M.nice(X.dates[d.day], true) + '</span>' : '';
     var c = chips(d.items, d);
     if (d.kind === 'test' && window.STUDY) {
       var sid = d.test === 7 ? 'final' : 't' + d.test, fs = window.STUDY.sets(S).filter(function (f) { return f.id === sid; })[0];
       if (fs) c += '<a class="chip flash" href="#study-' + sid + '">Flashcards</a>';
     }
-    if (!c) c = '<span class="none">' + (d.kind === 'test' ? 'Bring your calculator' : d.kind === 'flex' ? 'Catch-up day' : '') + '</span>';
+    if (!c) c = '<span class="none">' + (d.kind === 'test' ? 'Bring your calculator' : d.kind === 'flex' ? (d.snowUsed ? 'No class this day' : 'Catch-up day') : '') + '</span>';
     return '<li class="day ' + d.kind + (X.todayNum === d.day ? ' istoday' : '') + '" id="day-' + d.day + '">' +
       '<div class="dn">Day ' + d.day + date + '</div>' +
       '<div><div class="dt">' + esc(d.title) + badges(d) + '</div>' + (d.sec ? '<div class="ds">OpenStax ' + esc(d.sec) + '</div>' : '') + '</div>' +
@@ -115,7 +116,7 @@
           if (d.getMonth() !== mo) { row += '<div class="cell blank"></div>'; continue; }
           if (d >= start && d <= end) used = true;
           var key = M.iso(d), cd = byDate[key];
-          row += cd ? cell(cd, M.nice(key)) : '<div class="cell off"><span class="cd">' + M.nice(key) + '</span>' + (d >= start && d <= end ? 'No class' : '') + '</div>';
+          row += cd ? cell(cd, M.nice(key)) : X.snow[key] ? '<div class="cell off snow"><span class="cd">' + M.nice(key) + '</span>❄ Snow day</div>' : '<div class="cell off"><span class="cd">' + M.nice(key) + '</span>' + (d >= start && d <= end ? 'No class' : '') + '</div>';
         }
         if (used) cells += row;
       }
@@ -135,7 +136,7 @@
   }
 
 
-  function guidesVisible() { return (C.guides || []).filter(function (g) { var st = M.state(g, 1, X); return st && st.open; }); }
+  function guidesVisible() { return (C.guides || []).filter(function (g) { var st = M.state(g, 0, X); return st && st.open; }); }
   function guideChip(g, text) { return '<a class="chip guides" href="' + esc(g.file) + '" target="_blank" rel="noopener">' + esc(text || ('Guide ' + g.n + ': ' + g.label)) + '</a>'; }
   function unitGuides(n) {
     var gs = guidesVisible().filter(function (g) { return g.group !== 'start' && g.units.indexOf(n) > -1; });
@@ -222,6 +223,10 @@
   var ann = document.getElementById('announce');
   var msg = '';
   if (preview) msg += '<div class="announce preview"><div class="wrap">Preview of your unsaved settings from the teacher page. Students won\'t see this until you upload the new settings.js.</div></div>';
+  if (X.snow && X.snow[X.today] && X.dates) {
+    var nx = 0; for (var dn in X.dates) if (X.dates[dn] > X.today && (!nx || +dn < nx)) nx = +dn;
+    msg += '<div class="announce snowbar"><div class="wrap">❄ Snow day today, no class.' + (nx ? ' Day ' + nx + ' is now ' + M.nice(X.dates[nx], true) + '.' : '') + ' Stay safe!</div></div>';
+  }
   if (S.announcement) msg += '<div class="announce"><div class="wrap">' + esc(S.announcement) + '</div></div>';
   ann.innerHTML = msg;
   window.addEventListener('hashchange', route);

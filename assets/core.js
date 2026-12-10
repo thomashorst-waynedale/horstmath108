@@ -20,11 +20,19 @@
   }
 
   /* day number -> "YYYY-MM-DD", or null when no first day is set */
+  function snowList(s) { return (s.snowDays || []).map(function (x) { return typeof x === 'string' ? { date: x, flexDay: null } : x; }).filter(function (x) { return valid(x.date); }); }
+
+  /* day number -> "YYYY-MM-DD", or null when no first day is set.
+     Snow days are skipped like no-school days. A flex day "used" by a snow day gets no date,
+     so the days after it don't move. */
   function classDates(s, last) {
     if (!valid(s.firstDay)) return null;
     var meets = (s.meets && s.meets.length) ? s.meets : [1, 2, 3, 4, 5];
-    var skip = skipSet(s.noSchool), out = {}, n = 1, d = parse(s.firstDay), guard = 0;
+    var skip = skipSet(s.noSchool), used = {};
+    snowList(s).forEach(function (x) { skip[x.date] = 1; if (x.flexDay) used[x.flexDay] = 1; });
+    var out = {}, n = 1, d = parse(s.firstDay), guard = 0;
     while (n <= last && guard++ < 1000) {
+      if (used[n]) { n++; continue; }
       var k = iso(d);
       if (meets.indexOf(d.getDay()) > -1 && !skip[k]) out[n++] = k;
       d.setDate(d.getDate() + 1);
@@ -49,9 +57,11 @@
     if (mode === 'throughDay') cur = +s.openThroughDay || 0;
     else if (mode === 'byDate' && dates) cur = dayOnDate(dates, t);
     else cur = Infinity;
+    var snow = {}, usedFlex = {};
+    snowList(s).forEach(function (x) { snow[x.date] = x; if (x.flexDay) usedFlex[x.flexDay] = x.date; });
     var todayNum = 0;
     if (dates) for (var n in dates) if (dates[n] === t) todayNum = +n;
-    return { s: s, dates: dates, last: last, mode: mode, cur: cur, today: t, todayNum: todayNum,
+    return { s: s, snow: snow, usedFlex: usedFlex, dates: dates, last: last, mode: mode, cur: cur, today: t, todayNum: todayNum,
              latest: dates ? dayOnDate(dates, t) : (mode === 'throughDay' ? cur : 0) };
   }
 
@@ -60,13 +70,13 @@
     var s = ctx.s;
     if (s.show && s.show[item.cat] === false) return null;
     if ((s.hidden || []).indexOf(item.id) > -1) return null;
-    var at = (day || 1) + (item.cat === 'keys' ? (+s.keyLag || 0) : 0);
+    var at = (day == null ? 1 : day) + (item.cat === 'keys' ? (+s.keyLag || 0) : 0);
     if (at <= ctx.cur) return { open: true };
     var opens = 'Coming soon';
     if (ctx.mode === 'byDate' && ctx.dates && ctx.dates[Math.min(at, ctx.last)]) opens = 'Opens ' + nice(ctx.dates[Math.min(at, ctx.last)]);
     return { open: false, opens: opens };
   }
 
-  window.M108 = { parse: parse, iso: iso, nice: nice, valid: valid, classDates: classDates,
+  window.M108 = { snowList: snowList, parse: parse, iso: iso, nice: nice, valid: valid, classDates: classDates,
                   context: context, state: state, WD: WD, MON: MON };
 })();
