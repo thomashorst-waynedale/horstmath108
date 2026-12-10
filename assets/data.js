@@ -2440,5 +2440,286 @@ window.COURSE = {
    "kb": 117,
    "note": "Answers for the practice final."
   }
+ ],
+ "guides": [
+  {
+   "id": "g-0",
+   "cat": "guides",
+   "n": "0",
+   "label": "Start Here: Which procedure?",
+   "group": "start",
+   "units": [
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Pick the right test or interval, and the 4-step write-up used for all of them.",
+   "file": "files/guide-0-start-here-which-procedure.pdf",
+   "kb": 127,
+   "day": 1
+  },
+  {
+   "id": "g-10",
+   "cat": "guides",
+   "n": "10",
+   "label": "TI-84 Basics",
+   "group": "start",
+   "units": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "note": "Lists, 1-Var Stats, and where every calculator command lives.",
+   "file": "files/guide-10-ti-84-basics.pdf",
+   "kb": 129,
+   "day": 1
+  },
+  {
+   "id": "g-a",
+   "cat": "guides",
+   "n": "A",
+   "label": "Study Design",
+   "group": "before",
+   "units": [
+    1
+   ],
+   "note": "Sampling methods, bias, and experiments vs. observational studies.",
+   "file": "files/guide-a-study-design.pdf",
+   "kb": 117,
+   "day": 1
+  },
+  {
+   "id": "g-b",
+   "cat": "guides",
+   "n": "B",
+   "label": "Describing a Distribution",
+   "group": "before",
+   "units": [
+    2
+   ],
+   "note": "SOCS: shape, outliers, center, and spread, in context.",
+   "file": "files/guide-b-describing-a-distribution.pdf",
+   "kb": 139,
+   "day": 1
+  },
+  {
+   "id": "g-c",
+   "cat": "guides",
+   "n": "C",
+   "label": "Boxplots and Outliers",
+   "group": "before",
+   "units": [
+    2
+   ],
+   "note": "Five-number summary, the 1.5 × IQR rule, and comparing boxplots.",
+   "file": "files/guide-c-boxplots-and-outliers.pdf",
+   "kb": 143,
+   "day": 1
+  },
+  {
+   "id": "g-d",
+   "cat": "guides",
+   "n": "D",
+   "label": "z-Scores and Normal Calculations",
+   "group": "before",
+   "units": [
+    3
+   ],
+   "note": "Standardizing, normalcdf, and invNorm with the 4 steps.",
+   "file": "files/guide-d-z-scores-and-normal-calculations.pdf",
+   "kb": 148,
+   "day": 1
+  },
+  {
+   "id": "g-e",
+   "cat": "guides",
+   "n": "E",
+   "label": "Scatterplots and Regression",
+   "group": "before",
+   "units": [
+    4
+   ],
+   "note": "Describing scatterplots, r, the regression line, residuals, and r².",
+   "file": "files/guide-e-scatterplots-and-regression.pdf",
+   "kb": 152,
+   "day": 1
+  },
+  {
+   "id": "g-f",
+   "cat": "guides",
+   "n": "F",
+   "label": "Probability Rules and Two-Way Tables",
+   "group": "before",
+   "units": [
+    5
+   ],
+   "note": "Addition, multiplication, and conditional probability.",
+   "file": "files/guide-f-probability-rules-and-two-way-tables.pdf",
+   "kb": 154,
+   "day": 1
+  },
+  {
+   "id": "g-g",
+   "cat": "guides",
+   "n": "G",
+   "label": "Tree Diagrams and Expected Value",
+   "group": "before",
+   "units": [
+    5
+   ],
+   "note": "Building trees and finding E(X).",
+   "file": "files/guide-g-tree-diagrams-and-expected-value.pdf",
+   "kb": 179,
+   "day": 1
+  },
+  {
+   "id": "g-h",
+   "cat": "guides",
+   "n": "H",
+   "label": "Sampling Distributions and the CLT",
+   "group": "before",
+   "units": [
+    6
+   ],
+   "note": "Mean and SD of x̄, and when the CLT applies.",
+   "file": "files/guide-h-sampling-distributions-and-the-clt.pdf",
+   "kb": 176,
+   "day": 1
+  },
+  {
+   "id": "g-1",
+   "cat": "guides",
+   "n": "1",
+   "label": "One-Sample t Test",
+   "group": "infer",
+   "units": [
+    7
+   ],
+   "note": "Test a claim about one mean with T-Test.",
+   "file": "files/guide-1-one-sample-t-test.pdf",
+   "kb": 167,
+   "day": 1
+  },
+  {
+   "id": "g-2",
+   "cat": "guides",
+   "n": "2",
+   "label": "Confidence Interval for a Mean",
+   "group": "infer",
+   "units": [
+    6
+   ],
+   "note": "Estimate one mean with TInterval.",
+   "file": "files/guide-2-confidence-interval-for-a-mean.pdf",
+   "kb": 166,
+   "day": 1
+  },
+  {
+   "id": "g-3",
+   "cat": "guides",
+   "n": "3",
+   "label": "One-Proportion z Test",
+   "group": "infer",
+   "units": [
+    7
+   ],
+   "note": "Test a claim about one proportion with 1-PropZTest.",
+   "file": "files/guide-3-one-proportion-z-test.pdf",
+   "kb": 168,
+   "day": 1
+  },
+  {
+   "id": "g-4",
+   "cat": "guides",
+   "n": "4",
+   "label": "Confidence Interval for a Proportion",
+   "group": "infer",
+   "units": [
+    6
+   ],
+   "note": "Estimate one proportion with 1-PropZInt.",
+   "file": "files/guide-4-confidence-interval-for-a-proportion.pdf",
+   "kb": 158,
+   "day": 1
+  },
+  {
+   "id": "g-5",
+   "cat": "guides",
+   "n": "5",
+   "label": "Two-Sample t",
+   "group": "infer",
+   "units": [
+    8
+   ],
+   "note": "Compare two means from independent groups.",
+   "file": "files/guide-5-two-sample-t.pdf",
+   "kb": 171,
+   "day": 1
+  },
+  {
+   "id": "g-6",
+   "cat": "guides",
+   "n": "6",
+   "label": "Paired t",
+   "group": "infer",
+   "units": [
+    8
+   ],
+   "note": "Before/after or matched data: analyze the differences.",
+   "file": "files/guide-6-paired-t.pdf",
+   "kb": 171,
+   "day": 1
+  },
+  {
+   "id": "g-7",
+   "cat": "guides",
+   "n": "7",
+   "label": "Two-Proportion z",
+   "group": "infer",
+   "units": [
+    8
+   ],
+   "note": "Compare two proportions.",
+   "file": "files/guide-7-two-proportion-z.pdf",
+   "kb": 174,
+   "day": 1
+  },
+  {
+   "id": "g-8",
+   "cat": "guides",
+   "n": "8",
+   "label": "Chi-Square Goodness of Fit",
+   "group": "infer",
+   "units": [
+    9
+   ],
+   "note": "Does one categorical variable match a claimed distribution?",
+   "file": "files/guide-8-chi-square-goodness-of-fit.pdf",
+   "kb": 168,
+   "day": 1
+  },
+  {
+   "id": "g-9",
+   "cat": "guides",
+   "n": "9",
+   "label": "Chi-Square Two-Way Tables",
+   "group": "infer",
+   "units": [
+    9
+   ],
+   "note": "Independence and homogeneity tests with a matrix.",
+   "file": "files/guide-9-chi-square-two-way-tables.pdf",
+   "kb": 176,
+   "day": 1
+  }
  ]
 };

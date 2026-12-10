@@ -111,6 +111,28 @@ a.cell:hover,a.cell:focus-visible{border-color:var(--acc)}
 .ritem .chips{justify-content:flex-start;margin-top:auto}
 footer{color:var(--soft);font-size:13px;border-top:1px solid var(--line);padding:18px 0 30px}
 
+/* Guides */
+.chip.guides{--c:var(--green)}
+.uguides{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-6px 0 16px}
+.uguides span{font-size:13px;font-weight:600;color:var(--soft);margin-right:4px}
+.gh{font-family:var(--serif);font-size:20px;font-weight:600;margin:28px 0 2px}
+.ritem.guide .gtop{display:flex;justify-content:space-between;align-items:center}
+.gnum{display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:var(--acc-soft);color:var(--acc);font-family:var(--serif);font-weight:600;font-size:18px}
+.gu{font-size:12px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.chooser{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:18px;box-shadow:var(--shadow)}
+.chooser h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 12px}
+.pq{display:flex;gap:12px;margin-bottom:12px}
+.pq p{margin:3px 0 8px;font-weight:600}
+.pn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:700}
+.pk{font:inherit;font-size:14px;padding:8px 12px;margin:0 6px 6px 0;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left}
+.pk:hover{border-color:var(--acc)}
+.pk[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pres{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--green-soft);border-radius:10px;padding:12px 14px;margin-top:4px}
+.pres div{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline}
+.pres b{font-size:17px}
+.pl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--green)}
+.pres code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+
 /* Flashcards */
 .chip.flash{--c:var(--red)}
 .fc-tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0 18px}

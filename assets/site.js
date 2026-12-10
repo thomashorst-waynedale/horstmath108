@@ -78,7 +78,7 @@
     var u = C.units.filter(function (x) { return x.n === n; })[0];
     if (!u) return viewUnits();
     var prev = C.units.filter(function (x) { return x.n === n - 1; })[0], next = C.units.filter(function (x) { return x.n === n + 1; })[0];
-    return '<a class="back" href="#units">← All units</a><h2>Unit ' + u.n + ': ' + esc(u.title) + '</h2><p class="sub">' + range(u) + '</p>' +
+    return '<a class="back" href="#units">← All units</a><h2>Unit ' + u.n + ': ' + esc(u.title) + '</h2><p class="sub">' + range(u) + '</p>' + unitGuides(u.n) +
       '<ol class="days">' + u.days.map(dayRow).join('') + '</ol>' +
       '<nav class="unav">' + (prev ? '<a href="#unit-' + prev.n + '">← Unit ' + prev.n + '</a>' : '<span></span>') + (next ? '<a href="#unit-' + next.n + '">Unit ' + next.n + ' →</a>' : '') + '</nav>';
   }
@@ -134,6 +134,57 @@
     return '<h2>Resources</h2><p class="sub">Things you\'ll use all year.</p><div class="res">' + items + '</div>';
   }
 
+
+  function guidesVisible() { return (C.guides || []).filter(function (g) { var st = M.state(g, 1, X); return st && st.open; }); }
+  function guideChip(g, text) { return '<a class="chip guides" href="' + esc(g.file) + '" target="_blank" rel="noopener">' + esc(text || ('Guide ' + g.n + ': ' + g.label)) + '</a>'; }
+  function unitGuides(n) {
+    var gs = guidesVisible().filter(function (g) { return g.group !== 'start' && g.units.indexOf(n) > -1; });
+    if (!gs.length) return '';
+    return '<div class="uguides"><span>Guides for this unit</span>' + gs.map(function (g) { return guideChip(g); }).join('') + '</div>';
+  }
+
+  var PICK = {
+    'mean-one-test': ['1', 'T-Test'], 'mean-one-int': ['2', 'TInterval'],
+    'mean-two-test': ['5', '2-SampTTest (Pooled: No)'], 'mean-two-int': ['5', '2-SampTInt (Pooled: No)'],
+    'mean-pair-test': ['6', 'T-Test on the list of differences'], 'mean-pair-int': ['6', 'TInterval on the list of differences'],
+    'prop-one-test': ['3', '1-PropZTest'], 'prop-one-int': ['4', '1-PropZInt'],
+    'prop-two-test': ['7', '2-PropZTest'], 'prop-two-int': ['7', '2-PropZInt'],
+    'cat-gof': ['8', 'χ²GOF-Test'], 'cat-two': ['9', 'χ²-Test with matrix [A]']
+  };
+  var pick = { data: null, groups: null, goal: null };
+  function chooser() {
+    function opt(k, v, t) { return '<button class="pk" data-pk="' + k + '" data-v="' + v + '" aria-pressed="' + (pick[k] === v) + '">' + t + '</button>'; }
+    var h = '<section class="chooser"><h3>Which procedure do I use?</h3>' +
+      '<div class="pq"><span class="pn">1</span><div><p>What kind of data?</p>' + opt('data', 'mean', 'A number for each person (mean)') + opt('data', 'prop', 'Yes/no for each person (proportion)') + opt('data', 'cat', 'Categories: 3+ groups or two variables') + '</div></div>';
+    if (pick.data === 'cat') {
+      h += '<div class="pq"><span class="pn">2</span><div><p>What are you checking?</p>' + opt('groups', 'gof', 'One variable against a claimed distribution') + opt('groups', 'two', 'Two variables, or the same variable in several groups') + '</div></div>';
+    } else if (pick.data) {
+      h += '<div class="pq"><span class="pn">2</span><div><p>How many samples?</p>' + opt('groups', 'one', 'One sample') + opt('groups', 'two', 'Two independent groups') + (pick.data === 'mean' ? opt('groups', 'pair', 'Paired: same people twice, or matched') : '') + '</div></div>' +
+        '<div class="pq"><span class="pn">3</span><div><p>What does the question ask?</p>' + opt('goal', 'test', 'Is there evidence that…? (test)') + opt('goal', 'int', 'Estimate how much (interval)') + '</div></div>';
+    }
+    var key = pick.data === 'cat' ? (pick.groups ? 'cat-' + pick.groups : '') : (pick.data && pick.groups && pick.goal ? pick.data + '-' + pick.groups + '-' + pick.goal : '');
+    var r = PICK[key];
+    if (r) {
+      var g = (C.guides || []).filter(function (x) { return x.n === r[0]; })[0], vis = g && guidesVisible().indexOf(g) > -1;
+      h += '<div class="pres"><div><span class="pl">Use</span><b>' + (g ? esc(g.label) : '') + '</b><span class="pl">TI-84</span><code>STAT → TESTS → ' + esc(r[1]) + '</code></div>' + (vis ? guideChip(g, 'Open Guide ' + g.n) : '') + '</div>';
+    }
+    return h + '</section>';
+  }
+
+  function viewGuides() {
+    var gs = guidesVisible();
+    var groups = [['start', 'Start here', 'Read these first. They work for every unit.'], ['before', 'Before inference', 'Units 1–6: design, describing data, Normal, regression, probability, sampling.'], ['infer', 'Inference procedures', 'One guide for each test and interval: hypotheses, conditions, calculator steps, and a model write-up.']];
+    var body = groups.map(function (gr) {
+      var list = gs.filter(function (g) { return g.group === gr[0]; });
+      if (!list.length) return '';
+      return '<h3 class="gh">' + gr[1] + '</h3><p class="sub">' + gr[2] + '</p><div class="res">' + list.map(function (g) {
+        var u = g.units.length >= 10 ? 'All year' : g.units.length > 2 ? 'Units ' + g.units[0] + '–' + g.units[g.units.length - 1] : (g.units.length > 1 ? 'Units ' : 'Unit ') + g.units.join(', ');
+        return '<div class="ritem guide"><div class="gtop"><span class="gnum">' + esc(g.n) + '</span><span class="gu">' + u + '</span></div><h3>' + esc(g.label) + '</h3><p>' + esc(g.note) + '</p><div class="chips">' + guideChip(g, 'Open PDF') + '</div></div>';
+      }).join('') + '</div>';
+    }).join('');
+    return '<h2>Guides</h2><p class="sub">One-page references for each skill and procedure. Copy from them onto your 4×6 card.</p>' + chooser() + body;
+  }
+
   function setTab(tab) {
     document.querySelectorAll('.tabs a').forEach(function (a) { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   }
@@ -146,6 +197,7 @@
     else if ((m = h.match(/^day-(\d+)$/))) { var u = unitOf(+m[1]); focus = +m[1]; html = u ? viewUnit(u.n) : viewUnits(); }
     else if (h === 'calendar') { html = viewCalendar(); tab = 'calendar'; }
     else if (h === 'resources') { html = viewResources(); tab = 'resources'; }
+    else if (h === 'guides') { html = viewGuides(); tab = 'guides'; }
     else if (/^study/.test(h) && window.STUDY) { tab = 'study'; window.STUDY.render(app, S, h); setTab(tab); window.scrollTo(0, 0); return; }
     else html = viewUnits();
     app.innerHTML = html;
@@ -158,6 +210,15 @@
   var who = document.getElementById('who');
   if (who) who.innerHTML = esc(S.teacher || '') + (S.email ? ' · <a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a>' : '');
   if (window.STUDY && !window.STUDY.sets(S).length) { var ft = document.querySelector('.tabs a[data-tab=study]'); if (ft) ft.remove(); }
+  if (!guidesVisible().length) { var gt = document.querySelector('.tabs a[data-tab=guides]'); if (gt) gt.remove(); }
+  app.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pk]'); if (!b) return;
+    var k = b.dataset.pk, v = b.dataset.v;
+    if (k === 'data' && pick.data !== v) { pick.groups = null; pick.goal = null; }
+    if (k === 'groups' && v === 'pair' && pick.data !== 'mean') return;
+    pick[k] = v;
+    var y = window.scrollY; app.innerHTML = viewGuides(); window.scrollTo(0, y);
+  });
   var ann = document.getElementById('announce');
   var msg = '';
   if (preview) msg += '<div class="announce preview"><div class="wrap">Preview of your unsaved settings from the teacher page. Students won\'t see this until you upload the new settings.js.</div></div>';

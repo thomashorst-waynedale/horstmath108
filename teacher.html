@@ -86,7 +86,7 @@ details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
 (function () {
   var C = window.COURSE, M = window.M108, S = JSON.parse(JSON.stringify(window.SITE_SETTINGS || {}));
   S.show = S.show || {}; S.hidden = S.hidden || [];
-  var CATS = [['slides', 'Slides'], ['notes', 'Notes'], ['practice', 'Practice sheets'], ['keys', 'Keys'], ['review', 'Review sheets, labs & practice final'], ['flashcards', 'Flashcards']];
+  var CATS = [['slides', 'Slides'], ['notes', 'Notes'], ['practice', 'Practice sheets'], ['keys', 'Keys'], ['review', 'Review sheets, labs & practice final'], ['flashcards', 'Flashcards'], ['guides', 'Guides']];
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -111,6 +111,8 @@ details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
   var fsets = (window.FLASH || []).map(function (f) { return { id: 'fc-' + f.id, label: f.title + ' · ' + f.cards.length + ' cards' }; }).concat([{ id: 'fc-final', label: 'Final Exam · every card' }]);
   html += '<details class="u"><summary>Flashcards <span class="mini"><button data-all="1">show all</button><button data-all="0">hide all</button></span></summary><div class="files">' +
     fsets.map(function (f) { return '<label><input type="checkbox" data-id="' + f.id + '"' + (S.hidden.indexOf(f.id) > -1 ? '' : ' checked') + '><span class="d">Set</span>' + esc(f.label) + '</label>'; }).join('') + '</div></details>';
+  html += '<details class="u"><summary>Guides <span class="mini"><button data-all="1">show all</button><button data-all="0">hide all</button></span></summary><div class="files">' +
+    (C.guides || []).map(function (g) { all.push(g); return '<label><input type="checkbox" data-id="' + g.id + '"' + (S.hidden.indexOf(g.id) > -1 ? '' : ' checked') + '><span class="d">Guide ' + esc(g.n) + '</span>' + esc(g.label) + '</label>'; }).join('') + '</div></details>';
   $('files').innerHTML = html;
   $('files').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-all]'); if (!b) return;
@@ -154,7 +156,7 @@ details.u summary{cursor:pointer;font-weight:600;padding:4px 0}
   function update() {
     var o = read(), X = M.context(o, C), open = 0, soon = 0;
     C.units.forEach(function (u) { u.days.forEach(function (d) { d.items.forEach(function (it) { var s = M.state(it, d.day, X); if (s) s.open ? open++ : soon++; }); }); });
-    C.resources.forEach(function (it) { var s = M.state(it, it.day, X); if (s) s.open ? open++ : soon++; });
+    C.resources.concat(C.guides || []).forEach(function (it) { var s = M.state(it, it.day, X); if (s) s.open ? open++ : soon++; });
     $('summary').textContent = 'Students see ' + open + ' of ' + all.length + ' files now' + (soon ? ', ' + soon + ' marked "coming soon"' : '') + '.';
     var dc = '';
     if (X.dates) {
