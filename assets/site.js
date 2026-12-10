@@ -43,7 +43,37 @@
     return '<li class="day ' + d.kind + (X.todayNum === d.day ? ' istoday' : '') + '" id="day-' + d.day + '">' +
       '<div class="dn">Day ' + d.day + date + '</div>' +
       '<div><div class="dt">' + esc(d.title) + badges(d) + '</div>' + (d.sec ? '<div class="ds">OpenStax ' + esc(d.sec) + '</div>' : '') + '</div>' +
-      '<div class="chips">' + c + '</div></li>';
+      '<div class="chips">' + c + '</div>' + missedPanel(d) + '</li>';
+  }
+
+  function missedPanel(d) {
+    var M2 = window.MISSED || {}, m = M2[d.day];
+    if (S.show && S.show.missed === false) return '';
+    if (d.kind === 'test') return (d.day <= X.cur && d.test !== 7) ? '<details class="miss"><summary>Missed the test?</summary><div class="miss-b"><p>See ' + esc(S.teacher || 'your teacher') + ' right away to schedule a make-up. Study with the flashcards and the review sheet in the meantime.</p></div></details>' : '';
+    if (!m || d.day > X.cur) return '';
+    var has = function (cat) { return d.items.some(function (it) { var st = M.state(it, d.day, X); return it.cat === cat && st; }); };
+    var steps = [];
+    if (has('slides')) steps.push('Go through the <b>slides</b> for Day ' + d.day + '.');
+    if (has('notes')) steps.push('Fill in the <b>notes</b> using the slides.');
+    if (has('review')) steps.push('Work through the <b>review handout</b>' + (d.kind === 'review' ? ' and check the key with ' + esc(S.teacher || 'your teacher') : '') + '.');
+    if (has('practice')) steps.push('Do the <b>practice sheet</b>' + (has('keys') ? ', then check it with the key' : '') + '.');
+    var g = m[2] && (C.guides || []).filter(function (x) { return x.n.toLowerCase() === m[2]; })[0];
+    if (g && guidesVisible().indexOf(g) > -1) steps.push('Read <a href="' + esc(g.file) + '" target="_blank" rel="noopener">Guide ' + esc(g.n) + ': ' + esc(g.label) + '</a>.');
+    if (d.quiz) steps.push('See ' + esc(S.teacher || 'your teacher') + ' to make up <b>Quiz ' + d.quiz + '</b>.');
+    steps.push('Bring questions to the next class.');
+    return '<details class="miss"><summary>Missed class?</summary><div class="miss-b"><p><span>In class</span>' + esc(m[0]) + '</p><p><span>Key idea</span>' + esc(m[1]) + '</p><p><span>To catch up</span></p><ol>' + steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></div></details>';
+  }
+
+  function checklist(u) {
+    var L = (window.CHECKLISTS || {})[u.n];
+    if (!L || (S.show && S.show.checklists === false)) return '';
+    var key = 'm108-ican-u' + u.n, saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || '[]') || []; } catch (e) {}
+    var t = u.days.filter(function (d) { return d.kind === 'test'; })[0];
+    var head = t ? (t.test === 7 ? 'Before the final' : 'Before Test ' + t.test) : 'By the end of this unit';
+    return '<details class="ican" data-key="' + key + '"><summary><span>' + head + ': I can…</span><em class="ican-n">' + saved.length + ' of ' + L.length + '</em></summary><ul>' +
+      L.map(function (x, i) { return '<li><label><input type="checkbox" data-ican="' + i + '"' + (saved.indexOf(i) > -1 ? ' checked' : '') + '> ' + esc(x) + '</label></li>'; }).join('') +
+      '</ul><p class="ican-note">Your checks are saved on this device only.</p></details>';
   }
 
   function range(u) { var a = u.days[0].day, b = u.days[u.days.length - 1].day; return 'Days ' + a + '–' + b; }
@@ -79,7 +109,7 @@
     var u = C.units.filter(function (x) { return x.n === n; })[0];
     if (!u) return viewUnits();
     var prev = C.units.filter(function (x) { return x.n === n - 1; })[0], next = C.units.filter(function (x) { return x.n === n + 1; })[0];
-    return '<a class="back" href="#units">← All units</a><h2>Unit ' + u.n + ': ' + esc(u.title) + '</h2><p class="sub">' + range(u) + '</p>' + unitGuides(u.n) +
+    return '<a class="back" href="#units">← All units</a><h2>Unit ' + u.n + ': ' + esc(u.title) + '</h2><p class="sub">' + range(u) + '</p>' + unitGuides(u.n) + checklist(u) +
       '<ol class="days">' + u.days.map(dayRow).join('') + '</ol>' +
       '<nav class="unav">' + (prev ? '<a href="#unit-' + prev.n + '">← Unit ' + prev.n + '</a>' : '<span></span>') + (next ? '<a href="#unit-' + next.n + '">Unit ' + next.n + ' →</a>' : '') + '</nav>';
   }
@@ -199,6 +229,7 @@
     else if (h === 'calendar') { html = viewCalendar(); tab = 'calendar'; }
     else if (h === 'resources') { html = viewResources(); tab = 'resources'; }
     else if (h === 'guides') { html = viewGuides(); tab = 'guides'; }
+    else if (/^practice/.test(h) && window.PRACTICE) { window.PRACTICE.render(app, S, h); setTab('practice'); window.scrollTo(0, 0); return; }
     else if (/^study/.test(h) && window.STUDY) { tab = 'study'; window.STUDY.render(app, S, h); setTab(tab); window.scrollTo(0, 0); return; }
     else html = viewUnits();
     app.innerHTML = html;
@@ -211,7 +242,15 @@
   var who = document.getElementById('who');
   if (who) who.innerHTML = esc(S.teacher || '') + (S.email ? ' · <a href="mailto:' + esc(S.email) + '">' + esc(S.email) + '</a>' : '');
   if (window.STUDY && !window.STUDY.sets(S).length) { var ft = document.querySelector('.tabs a[data-tab=study]'); if (ft) ft.remove(); }
+  if (!window.PRACTICE || !window.PRACTICE.has(S)) { var pt = document.querySelector('.tabs a[data-tab=practice]'); if (pt) pt.remove(); }
   if (!guidesVisible().length) { var gt = document.querySelector('.tabs a[data-tab=guides]'); if (gt) gt.remove(); }
+  app.addEventListener('change', function (e) {
+    var c = e.target.closest('[data-ican]'); if (!c) return;
+    var box = c.closest('.ican'), on = [];
+    box.querySelectorAll('[data-ican]').forEach(function (x) { if (x.checked) on.push(+x.dataset.ican); });
+    box.querySelector('.ican-n').textContent = on.length + ' of ' + box.querySelectorAll('[data-ican]').length;
+    try { localStorage.setItem(box.dataset.key, JSON.stringify(on)); } catch (err) {}
+  });
   app.addEventListener('click', function (e) {
     var b = e.target.closest('[data-pk]'); if (!b) return;
     var k = b.dataset.pk, v = b.dataset.v;
