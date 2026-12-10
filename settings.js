@@ -1,8 +1,8 @@
 /* Math 108 site settings. Made with teacher.html on 12/10/2026.
    Replace settings.js on your site with this file. */
 window.SITE_SETTINGS = {
-  show: {"slides":true,"notes":true,"practice":true,"keys":true,"review":true,"flashcards":true,"guides":true},
-  release: "byDate",  // "all", "throughDay" or "byDate"
+  show: {"slides":true,"notes":true,"practice":true,"keys":true,"review":true,"flashcards":true,"guides":true,"tools":true,"missed":true,"checklists":true},
+  release: "all",  // "all", "throughDay" or "byDate"
   openThroughDay: 75,
   keyLag: 1,
   firstDay: "2027-01-11",
